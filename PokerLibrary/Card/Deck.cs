@@ -48,19 +48,19 @@ internal class Deck
     }
     public void CardsForPlayer(PlayersLinkedList players)
     {
-        Node temp = players.Head;
+        Node? temp = players.Head;
         for (int i = 0; i < players.Count; i++)
         {
-            temp.Value.First = RemoveCardInDeck();
-            temp.Value.Second = RemoveCardInDeck();
+            temp?.Value.First = RemoveCardInDeck();
+            temp?.Value.Second = RemoveCardInDeck();
 
-            temp = temp.Next;
+            temp = temp?.Next;
         }
     }
 
     public void ClearCardInPlayers(PlayersLinkedList players)
     {
-        Node temp = players.Head;
+        Node? temp = players.Head;
         for (int i = 0; i < players.Count; i++)
         {
             RemoveCardInPlayer(temp.Value);
@@ -68,9 +68,9 @@ internal class Deck
         }
     }
 
-    public void CardsForTeable(Table temp) 
+    public void CardsForTeable(Table temp , int countCardsForTable) 
     {
-        int countCardsInTeable = 5;
+        int countCardsInTeable = countCardsForTable;
         for (int i = 0; i < countCardsInTeable; i++) 
         {
             temp.cardsForTeable.Add(RemoveCardInDeck());

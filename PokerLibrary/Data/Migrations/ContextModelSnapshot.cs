@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using PokerLibrary.Data;
+
 #nullable disable
 
 namespace PokerLibrary.Migrations
@@ -80,10 +81,15 @@ namespace PokerLibrary.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("TableId")
+                        .HasColumnType("int");
+
                     b.Property<decimal?>("balance")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("id");
+
+                    b.HasIndex("TableId");
 
                     b.ToTable("player");
                 });
@@ -95,6 +101,9 @@ namespace PokerLibrary.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("playerId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -129,6 +138,18 @@ namespace PokerLibrary.Migrations
                         .IsRequired();
 
                     b.Navigation("table");
+                });
+
+            modelBuilder.Entity("PokerLibrary.Player", b =>
+                {
+                    b.HasOne("PokerLibrary.Table", null)
+                        .WithMany("player")
+                        .HasForeignKey("TableId");
+                });
+
+            modelBuilder.Entity("PokerLibrary.Table", b =>
+                {
+                    b.Navigation("player");
                 });
 #pragma warning restore 612, 618
         }

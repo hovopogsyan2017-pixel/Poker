@@ -13,6 +13,9 @@ public class Player
     public Card? First { get; set; }
     [NotMapped]
     public Card? Second { get; set; }
+    [NotMapped]
+    public bool next { get; set; } = false;
+    public Player() { }
     public Player(string name, string surname, int balance)
     {
         FirstName = name;

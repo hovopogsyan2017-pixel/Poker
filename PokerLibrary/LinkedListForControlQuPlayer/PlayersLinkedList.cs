@@ -68,23 +68,23 @@ public class PlayersLinkedList
         if (Count == 0)
             throw new ArgumentException("No Player");
 
-        else if (Count == 1 && Head.Value == player)
+        else if (Count == 1 && Head?.Value == player)
             Head = Tail = null;
 
         else
         {
 
-            if (Head.Value == player)
+            if (Head?.Value == player)
             {
-                Tail.Next = Head.Next;
+                Tail?.Next = Head.Next;
                 Head = Head.Next;
             }
 
-            else if (Tail.Value == player)
+            else if (Tail?.Value == player)
             {
-                Node temp = Head;
-                while (temp.Next != Tail)
-                    temp = temp.Next;
+                Node? temp = Head;
+                while (temp?.Next != Tail)
+                    temp = temp?.Next;
 
                 temp.Next = Head;
                 Tail = temp;
@@ -92,9 +92,9 @@ public class PlayersLinkedList
 
             else
             {
-                Node temp = Tail;
-                while (temp.Next.Value != player)
-                    temp = temp.Next;
+                Node? temp = Tail;
+                while (temp?.Next?.Value != player)
+                    temp = temp?.Next;
 
                 Node flag = temp.Next;
                 temp.Next = flag.Next;

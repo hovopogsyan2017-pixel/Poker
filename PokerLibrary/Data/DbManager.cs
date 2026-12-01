@@ -1,9 +1,10 @@
-﻿namespace PokerLibrary.Data;
+﻿using PokerLibrary.Enums;
+namespace PokerLibrary.Data;
 
 public static class DbManager
 {
 
-    public static bool AddBet(int handId, int playerId, decimal amount, out string? error)
+    public static bool AddBet(int handId, int playerId, decimal amount, HandStage stage, out string? error)
     {
         error = null;
         try
@@ -23,9 +24,10 @@ public static class DbManager
                 {
                     HandId = handId,
                     PlayerId = playerId,
-                    Amount = amount
-
+                    Amount = amount,
                 };
+                    db.bet.Add(bet);
+                    db.SaveChanges();
             }
             return true;
         }
@@ -53,12 +55,11 @@ public static class DbManager
 
                 List<Player> playerInThisGame = new List<Player>(table.player);
                 return playerInThisGame;
-                
             }
             catch (Exception ex)
             {
                 error = ex.Message;
-                return new List<Player>(collection: null);
+                return new List<Player>();
             }
         }
     }

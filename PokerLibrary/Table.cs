@@ -14,7 +14,7 @@ public class Table
     public Table() { }
     public Table(PlayersLinkedList temp)
     {
-        Node current = temp.Tail;
+        Node? current = temp.Tail;
         for (int i = 0; i < temp.Count; i++)
         {
             playersLocations.Add(current.Value.id);

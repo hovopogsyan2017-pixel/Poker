@@ -1,0 +1,11 @@
+@WebPoker_HostAddress = http://localhost:5051
+
+GET {{WebPoker_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{WebPoker_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

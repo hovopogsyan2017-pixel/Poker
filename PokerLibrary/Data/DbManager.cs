@@ -25,9 +25,10 @@ public static class DbManager
                     HandId = handId,
                     PlayerId = playerId,
                     Amount = amount,
+                    Stage = stage
                 };
-                    db.bet.Add(bet);
-                    db.SaveChanges();
+                db.bet.Add(bet);
+                db.SaveChanges();
             }
             return true;
         }
@@ -35,6 +36,19 @@ public static class DbManager
         {
             error = ex.Message;
             return false;
+        }
+    }
+
+    public static decimal GetCurrentBet(int handId, HandStage stage)
+    {
+        using (Context db = new Context())
+        {
+            return db.bet
+                    .Where(b => b.HandId == handId && b.Stage == stage)
+                    .GroupBy(b => b.PlayerId)
+                    .Select(g => g.Sum(b => b.Amount))
+                    .OrderByDescending(total => total)
+                    .FirstOrDefault();
         }
     }
 
@@ -49,9 +63,9 @@ public static class DbManager
                 if (db.table.Find(tableId) == null)
                     throw new ArgumentOutOfRangeException(nameof(tableId), "No Table");
 
-                      db.Entry(table)
-                    .Collection(nameof(table.player))
-                    .Load();
+                db.Entry(table)
+              .Collection(nameof(table.player))
+              .Load();
 
                 List<Player> playerInThisGame = new List<Player>(table.player);
                 return playerInThisGame;
@@ -91,21 +105,30 @@ public static class DbManager
 
     public static void RemoveMoneyFromBalanceFromDb(int id, decimal money)
     {
-        using (var db = new Context())
+        try
         {
-            var player = db.player.Find(id);
-            if (player == null)
-                throw new ArgumentException("NO Player");
-
-            if (player.balance < money)
-                throw new ArgumentException("NO MONEY");
-            else
+            if (money <= 0)
+                throw new ArgumentException("Money must be greater than 0");
+            using (var db = new Context())
             {
-                player.balance -= Math.Abs(money);
-                db.SaveChanges();
+                var player = db.player.Find(id);
+                if (player == null)
+                    throw new ArgumentException("NO Player");
+                if (player.balance < money)
+                    throw new ArgumentException("NO MONEY");
+                else
+                {
+                    player.balance -= Math.Abs(money);
+                    db.SaveChanges();
+                }
             }
         }
+        catch (Exception ex)
+        {
+            throw new ArgumentException(ex.Message);
+        }
     }
+
     public static List<Player> GetAllPlayer()
     {
         using (var db = new Context())
@@ -119,7 +142,7 @@ public static class DbManager
         using (var db = new Context())
         {
             var player = db.player.Find(id);
-            if (player == null)
+            if (player is null)
                 return;
 
             db.player.Remove(player);

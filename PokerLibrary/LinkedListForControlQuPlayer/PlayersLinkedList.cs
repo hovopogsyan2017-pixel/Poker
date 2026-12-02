@@ -12,29 +12,27 @@ public class PlayersLinkedList
 
     public void Add(Player player)
     {
+        if (player is null)
+            return;
 
         var node = new Node(player);
-        if (Head == null)
+        if (Head is null)
         {
 
             Head = node;
             Tail = node;
             Current = node;
+            Count++;
         }
-
-        else
+        if (Tail is not null)
         {
-            if (Tail != null)
-            {
-                Tail.Next = node;
-                node.Next = Head;
-                Tail = node;
-            }
-            else throw new ArgumentException("Tail is NULL ");
+            Tail.Next = node;
+            node.Next = Head;
+            Tail = node;
+            Count++;
         }
-
-        Count++;
     }
+
     #endregion
     public void RefreshLinkedList(Table table)
     {
@@ -46,10 +44,12 @@ public class PlayersLinkedList
         for (int i = 0; i < table.playersLocations.Count; i++)
         {
             int playerId = table.playersLocations[i];
-            foreach (var player in DbManager.GetPlayerFromDb(table.Id, out error))
+            List<Player>? playersFromDb = DbManager.GetPlayerFromDb(table.Id, out error);
+            if (playersFromDb == null) continue;
+            foreach (var player in playersFromDb)
             {
-                if(playerId == player.id)
-                Add(player);
+                if (playerId == player.id)
+                    Add(player);
                 break;
             }
         }
@@ -57,16 +57,14 @@ public class PlayersLinkedList
     }
     public void MoveNext()
     {
-        if (Current != null)
+        if (Current is not null)
             Current = Current.Next;
-
-        else throw new ArgumentException("No Player");
     }
     #region Remove
     public void Remove(Player player)
     {
         if (Count == 0)
-            throw new ArgumentException("No Player");
+            return;
 
         else if (Count == 1 && Head?.Value == player)
             Head = Tail = null;

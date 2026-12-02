@@ -9,12 +9,12 @@ public class PokerGame
     public HandStage stage { get; private set; }
         = HandStage.Waiting;
     public decimal Pot { get; private set; }
-    public BettingRound BettingRound { get; private set; } 
-        = new BettingRound();
+    public BettingRound BettingRound { get; private set; }
 
     public PokerGame(PlayersLinkedList players)
     {
         Players = players;
+        BettingRound = new BettingRound(players);
     }
 
     public bool PlayersValidation(out string? errorMessage)
@@ -34,6 +34,7 @@ public class PokerGame
                     if (Players.Count == 2)
                         throw new Exception("Player balance cannot be null," +
                             " and players count is 2, so the game cannot continue");
+
                     else
                     {
                         Players.Remove(Players.Current.Value);
@@ -55,19 +56,12 @@ public class PokerGame
     {
         if (PlayersValidation(out string? errorMessage) == false)
         {
-            while (Players.Count <= 1)
-                stage = HandStage.Waiting;
+            stage = HandStage.Waiting;
+            return;
         }
-            _dealer.Shaffle();
-            _dealer.CradsForPlayer(Players);
-            stage = HandStage.PreFlop;
-
-
-
-
-        
-
-
+        _dealer.Shaffle();
+        _dealer.CradsForPlayer(Players);
+        stage = HandStage.PreFlop;
     }
 
 

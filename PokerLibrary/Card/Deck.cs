@@ -68,7 +68,7 @@ internal class Deck
         }
     }
 
-    public void CardsForTeable(Table temp , int countCardsForTable) 
+    public void CardsForTable(Table temp , int countCardsForTable) 
     {
         int countCardsInTeable = countCardsForTable;
         for (int i = 0; i < countCardsInTeable; i++) 
@@ -77,7 +77,7 @@ internal class Deck
         }
     }
 
-    public void ClearTeable(Table temp) 
+    public void ClearTable(Table temp) 
     {
         int countCardsInTeable = temp.cardsForTeable.Count;
         for (int i = 0; i < countCardsInTeable; i++) 

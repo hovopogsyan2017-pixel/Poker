@@ -5,11 +5,10 @@ public class Combinations
 {
     private static List<Card> GetPlayerCards(Player player)
     {
-        if (player.First == null || player.Second == null)
-            throw new ArgumentException("No Cards");
+        if (player.First is null || player.Second is null)
+            return new List<Card>();
 
-        else return new List<Card> { player.First, player.Second };
-
+        return new List<Card> { player.First, player.Second };
     }
     #region CombinationChecker
     public void CheckCombinations(Player p1, List<Card> tableCards)

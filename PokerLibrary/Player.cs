@@ -1,4 +1,6 @@
-﻿using PokerLibrary.LinkedListForControlQuPlayer;
+﻿using PokerLibrary.Enums;
+using PokerLibrary.Data;
+using PokerLibrary.LinkedListForControlQuPlayer;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PokerLibrary;
@@ -29,46 +31,70 @@ public class Player
     public void Check(PlayersLinkedList temp)
        => temp.MoveNext();
 
-    public decimal Raize(Player temp, decimal money, Table table)
+    public decimal Raize(Player temp, decimal money, Table table, HandStage stage, out string? error)
     {
-
-        if (temp.balance < money)
-            throw new ArgumentException("No Money");
-
-        else
+        error = string.Empty;
+        try
         {
-            temp.balance -= money;
-            return money;
+            if (temp.balance < money)
+                throw new ArgumentException("No Money");
+            else
+            {
+                temp.balance -= money;
+                DbManager.AddBet(table.Id, temp.id, money, stage, out error);
+                return money;
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new ArgumentException(ex.Message);
         }
     }
-    public decimal AllIn(Player temp, Table table)
+    public decimal AllIn(Player temp, Table table, HandStage stage,, out string error)
     {
-        if (temp.balance == 0)
-            throw new ArgumentException("No Money");
-
-        else
+        error = string.Empty;
+        try
         {
-            decimal amount = (decimal)temp.balance;
-            temp.balance = 0;
-            return amount;
+            if (temp.balance == 0)
+                throw new ArgumentException("No Money");
+            else
+            {
+                decimal amount = (decimal)temp.balance;
+                temp.balance = 0;
+                DbManager.AddBet(table.Id, temp.id, amount, stage, out error);
+                return amount;
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new ArgumentException(ex.Message);
         }
     }
 
-    public decimal Bet(Player temp, Table table, decimal money = 50)
+    public decimal Bet(Player temp, Table table, HandStage stage, out string? error, decimal money = 50)
     {
-        if (temp.balance < money)
-            throw new ArgumentException("NO MONEY");
-
-        else
+        error = string.Empty;
+        try
         {
-            temp.balance -= money;
-            return money;
+            if (temp.balance < money)
+                throw new ArgumentException("No Money");
+            else
+            {
+                temp.balance -= money;
+                DbManager.AddBet(table.Id, temp.id, money, stage, out error);
+                return money;
+            }
+        }
+        catch (Exception ex)
+        {
+            throw new ArgumentException(ex.Message);
         }
     }
 
-    public decimal Call(Player temp, Table table)
+    public decimal Call(Player temp, Table table, HandStage stage, BettingRound bettingRound)
     {
-
-        return 0;
+        bettingRound.CurrentBet = bettingRound.GetCurrentBet(table.Id, stage);
+        DbManager.AddBet(table.Id, temp.id, bettingRound.CurrentBet, stage, out string? error);
+        return bettingRound.CurrentBet;
     }
 }

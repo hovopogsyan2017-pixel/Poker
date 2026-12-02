@@ -1,4 +1,5 @@
-﻿using PokerLibrary.LinkedListForControlQuPlayer;
+﻿using PokerLibrary.Enums;
+using PokerLibrary.LinkedListForControlQuPlayer;
 namespace PokerLibrary;
 
 public class Dealer
@@ -8,23 +9,35 @@ public class Dealer
     {
         deck = new Deck();
     }
-    public void Shaffle() 
+    public void Shaffle()
     {
         deck.Shaffle();
     }
-    public void CradsForPlayer(PlayersLinkedList players) 
+    public void CradsForPlayer(PlayersLinkedList players)
     {
         deck.CardsForPlayer(players);
     }
-    public void CardsForTeable(Table temp) 
+    public void CardsForTable(Table temp, HandStage stage)
     {
-        deck.CardsForTeable(temp);
+        switch (stage)
+        {
+            case HandStage.PreFlop:
+                deck.CardsForTable(temp, 3);
+                break;
+            case HandStage.Flop:
+                deck.CardsForTable(temp, 1);
+                break;
+            case HandStage.Turn:
+                deck.CardsForTable(temp, 1);
+                break;
+        }
     }
-    public void ClearTeable(Table temp) 
+
+    public void ClearTable(Table temp)
     {
-        deck.ClearTeable(temp);
+        deck.ClearTable(temp);
     }
-    public void ClearCardInPlayers(PlayersLinkedList players) 
+    public void ClearCardInPlayers(PlayersLinkedList players)
     {
         deck.ClearCardInPlayers(players);
     }

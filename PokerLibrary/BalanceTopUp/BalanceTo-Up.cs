@@ -1,4 +1,5 @@
 ﻿namespace PokerLibrary.BalanceTopUp;
+
 public abstract class BalanceTo_Up : IBalanceToUp
 {
     protected readonly Player _player;
@@ -10,9 +11,9 @@ public abstract class BalanceTo_Up : IBalanceToUp
     public virtual void Pay(decimal pay)
     {
         if (pay <= 0)
-            throw new ArgumentException("NO MONEY");
+            return;
     }
-    public static BalanceTo_Up ObjectForBalanceCard(string cardName,Player _player)
+    public static BalanceTo_Up ObjectForBalanceCard(string cardName, Player _player)
     {
         return cardName switch
         {
